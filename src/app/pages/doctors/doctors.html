@@ -1,0 +1,58 @@
+<div class="page-container">
+
+    <header class="glass-header">
+        <div class="header-content">
+            <h1>Our Medical Specialists</h1>
+            <p>Find and book the best doctors for your needs.</p>
+        </div>
+
+        <div class="filter-bar">
+            <input type="text" [(ngModel)]="searchSpecialization" placeholder="Search specialization (e.g. Cardiology)"
+                class="glass-input">
+
+            <select [(ngModel)]="searchMode" class="glass-input">
+                <option value="">All Modes</option>
+                <option value="ONLINE_ONLY">Online Only</option>
+                <option value="OFFLINE_ONLY">Clinic Visit</option>
+                <option value="BOTH">Online & Offline</option>
+            </select>
+
+            <button class="glass-btn primary" (click)="applyFilters()">Search</button>
+            <button class="glass-btn secondary" (click)="clearFilters()">Clear</button>
+        </div>
+    </header>
+
+    <div *ngIf="isLoading" class="loading-state">
+        <div class="spinner"></div>
+        <p>Loading specialists...</p>
+    </div>
+
+    <div *ngIf="!isLoading && doctors.length === 0" class="empty-state glass-card">
+        <span class="empty-icon">🔍</span>
+        <h3>No Doctors Found</h3>
+        <p>Try adjusting your filters or search terms.</p>
+    </div>
+
+    <div class="doctors-grid" *ngIf="!isLoading && doctors.length > 0">
+        <div class="glass-card doctor-card" *ngFor="let doc of doctors">
+            <div class="doc-avatar">👨‍⚕️</div>
+            <div class="doc-info">
+                <h3>{{ doc.name }}</h3>
+                <p class="specialization">{{ doc.specialization }}</p>
+
+                <div class="doc-details">
+                    <span class="detail-badge mode-badge">{{ doc.mode.replace('_ONLY', '') }}</span>
+                    <span class="detail-badge fee-badge">₹{{ doc.consultationFee }}</span>
+                </div>
+
+                <p class="address" *ngIf="doc.clinicAddress">📍 {{ doc.clinicAddress }}</p>
+            </div>
+            <div class="card-actions">
+                <button class="glass-btn full-width" (click)="goToBooking(doc.id)">
+                    Book Appointment
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>

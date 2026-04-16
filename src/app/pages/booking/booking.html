@@ -1,0 +1,74 @@
+<div class="page-container">
+  <header class="glass-header">
+    <div class="header-content">
+      <button routerLink="/doctors" class="back-btn">← Back to Doctors</button>
+      <h1>Confirm Your Appointment</h1>
+      <p>Select your preferred time slot and consultation mode.</p>
+    </div>
+  </header>
+
+  <div class="booking-grid">
+    <div class="glass-card selection-card">
+      <div class="section-title">
+        <span class="step-num">1</span>
+        <h3>Available Slots</h3>
+      </div>
+
+      <div *ngIf="isLoading" class="loader">Loading slots...</div>
+      
+      <div *ngIf="!isLoading && slots.length === 0" class="empty-slots">
+        <p>No available slots found for this doctor today.</p>
+      </div>
+
+      <div class="slots-container" *ngIf="!isLoading && slots.length > 0">
+        <button 
+          *ngFor="let slot of slots" 
+          (click)="selectedSlotId = slot.id"
+          [class.active-slot]="selectedSlotId === slot.id"
+          class="glass-slot-btn">
+          {{ slot.startTime | date:'shortTime' }} - {{ slot.endTime | date:'shortTime' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="glass-card selection-card">
+      <div class="section-title">
+        <span class="step-num">2</span>
+        <h3>Consultation Mode</h3>
+      </div>
+
+      <div class="mode-selector">
+        <label class="glass-radio">
+          <input type="radio" name="mode" [(ngModel)]="selectedMode" value="ONLINE">
+          <div class="radio-content">
+            <span class="icon">💻</span>
+            <div class="text">
+              <strong>Online Video Call</strong>
+              <small>Link generated instantly</small>
+            </div>
+          </div>
+        </label>
+
+        <label class="glass-radio">
+          <input type="radio" name="mode" [(ngModel)]="selectedMode" value="OFFLINE">
+          <div class="radio-content">
+            <span class="icon">🏥</span>
+            <div class="text">
+              <strong>Clinic Visit</strong>
+              <small>Visit our physical address</small>
+            </div>
+          </div>
+        </label>
+      </div>
+
+      <div class="confirmation-actions">
+        <button 
+          class="glass-btn primary book-btn" 
+          [disabled]="!selectedSlotId || isSubmitting"
+          (click)="confirmBooking()">
+          {{ isSubmitting ? 'Processing...' : 'Complete Booking' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

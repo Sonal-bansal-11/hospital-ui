@@ -1,0 +1,62 @@
+<div class="page-container">
+  
+  <header class="glass-header">
+    <div class="header-content">
+      <h1>{{ isAdmin ? 'Admin Overview' : 'Welcome to MedAdmin' }}</h1>
+      <p>{{ isAdmin ? 'Real-time hospital operations and appointment metrics.' : 'Navigate using the sidebar to book or manage your appointments.' }}</p>
+    </div>
+    <div class="header-actions" *ngIf="isAdmin">
+      <button class="glass-btn">Download Report</button>
+    </div>
+  </header>
+
+  <ng-container *ngIf="isAdmin">
+    
+    <div *ngIf="isLoading" class="loading-state" style="text-align: center; padding: 2rem;">
+      <p>Loading live data from database...</p>
+    </div>
+
+    <div class="stats-grid" *ngIf="!isLoading">
+      <div class="glass-card stat-card" *ngFor="let stat of stats">
+        <div class="stat-icon">{{ stat.icon }}</div>
+        <div class="stat-details">
+          <h3>{{ stat.title }}</h3>
+          <h2>{{ stat.value }}</h2>
+        </div>
+      </div>
+    </div>
+
+    <div class="glass-card table-container" *ngIf="!isLoading">
+      <div class="table-header">
+        <h2>Recent Appointments</h2>
+      </div>
+      <table class="glass-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Patient Name</th>
+            <th>Doctor</th>
+            <th>Mode</th>
+            <th>Time</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngIf="recentAppointments.length === 0">
+            <td colspan="6" style="text-align: center;">No recent appointments found.</td>
+          </tr>
+          <tr *ngFor="let appt of recentAppointments">
+            <td>#{{ appt.id }}</td>
+            <td>{{ appt.patient }}</td>
+            <td>{{ appt.doctor }}</td>
+            <td><span class="mode-badge">{{ appt.mode }}</span></td>
+            <td>{{ appt.time | date:'medium' }}</td>
+            <td><span class="status-badge" [ngClass]="getStatusClass(appt.status)">{{ appt.status }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </ng-container>
+
+</div>

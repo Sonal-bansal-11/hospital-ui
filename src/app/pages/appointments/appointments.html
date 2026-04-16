@@ -1,0 +1,65 @@
+<div class="page-container">
+  <header class="glass-header">
+    <div class="header-content">
+      <h1>My Appointments</h1>
+      <p>View your upcoming consultations and medical history.</p>
+    </div>
+  </header>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <div class="spinner"></div>
+    <p>Loading your appointments...</p>
+  </div>
+
+  <div *ngIf="!isLoading && appointments.length === 0" class="empty-state glass-card">
+    <span class="empty-icon">📅</span>
+    <h3>No Appointments Found</h3>
+    <p>You haven't booked any consultations yet.</p>
+  </div>
+
+  <div class="appointments-grid" *ngIf="!isLoading && appointments.length > 0">
+    <div class="glass-card appt-card" *ngFor="let appt of appointments">
+      
+      <div class="appt-header">
+        <div class="doc-info">
+          <h3>{{ appt.doctorName }}</h3>
+          <span class="specialization">{{ appt.specialization }}</span>
+        </div>
+        <span class="status-badge" [ngClass]="getStatusClass(appt.status)">
+          {{ appt.status }}
+        </span>
+      </div>
+
+      <div class="appt-body">
+        <div class="info-row">
+          <span class="icon">⏰</span>
+          <div class="text">
+            <strong>{{ appt.startTime | date:'mediumDate' }}</strong>
+            <small>{{ appt.startTime | date:'shortTime' }} - {{ appt.endTime | date:'shortTime' }}</small>
+          </div>
+        </div>
+
+        <div class="info-row">
+          <span class="icon">{{ appt.mode === 'ONLINE' ? '💻' : '🏥' }}</span>
+          <div class="text">
+            <strong>{{ appt.mode }} Consultation</strong>
+            
+            <a *ngIf="appt.mode === 'ONLINE' && appt.videoLink" 
+               [href]="appt.videoLink" target="_blank" class="join-link">
+               Join Video Call ↗
+            </a>
+            
+            <small *ngIf="appt.mode === 'OFFLINE' && appt.clinicAddress">
+              📍 {{ appt.clinicAddress }}
+            </small>
+          </div>
+        </div>
+      </div>
+
+      <div class="appt-footer" *ngIf="appt.status === 'CONFIRMED'">
+        <button class="glass-btn danger small">Cancel Appointment</button>
+      </div>
+
+    </div>
+  </div>
+</div>
